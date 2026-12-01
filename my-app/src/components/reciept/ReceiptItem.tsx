@@ -1,4 +1,6 @@
 import { Input } from "@/components/basics/input"
+import { Label } from '@/components/basics/label'
+
 type ItemObject = {
     name: string;
     price: number;
@@ -8,7 +10,7 @@ type ItemObject = {
 export default function ReceiptItem({ name, price, onChange }: ItemObject) {
     return (
         <div className="flex justify-between border-b p-4">
-            <span>
+            <span className="w-1/2">
                 <Input
                     type="text"
                     className="border rounded-md p-2"
@@ -16,7 +18,13 @@ export default function ReceiptItem({ name, price, onChange }: ItemObject) {
                     value={name}
                     onChange={(event) => onChange("name", event.target.value)} />
             </span>
-            <span>${price.toFixed(2)}</span>
+            <span className="w-1/4">
+                <Input
+                    type="text"
+                    className="border rounded-md p-2"
+                    value={price.toFixed(2)}
+                    onChange={(event) => onChange("price", event.target.value)} />
+            </span>
         </div>
     )
 }

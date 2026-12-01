@@ -1,6 +1,6 @@
 import Navbar from "@/components/basicsupdated/Navbar"
 import UsersList from "@/components/reciept/UsersList"
-import ItemsList from "@/components/reciept/EntireReceipt"
+import EntireReceipt from "@/components/reciept/EntireReceipt"
 
 export default function HomePage() {
   return (
@@ -13,7 +13,7 @@ export default function HomePage() {
         </aside>
 
         <section className="w-3/4 flex flex-col p-6 gap-6">
-          <ItemsList />
+          <EntireReceipt />
         </section>
       </div>
 
