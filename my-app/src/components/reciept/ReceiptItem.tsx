@@ -20,10 +20,18 @@ export default function ReceiptItem({ name, price, onChange }: ItemObject) {
             </span>
             <span className="w-1/4">
                 <Input
-                    type="text"
+                    type="number"
+                    step="0.01"
+                    min="0"
                     className="border rounded-md p-2"
-                    value={price.toFixed(2)}
-                    onChange={(event) => onChange("price", event.target.value)} />
+                    value={price}
+                    onChange={(event) => {
+                        const value = event.target.value;
+                        if (/^\d*\.?\d{0,2}$/.test(value) || value === "") {
+                            onChange("price", value);
+                        }
+                    }}
+                />
             </span>
         </div>
     )
